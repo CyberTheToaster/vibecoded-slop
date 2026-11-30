@@ -1,2 +1,32 @@
-# vibecoded-slop
-little sloppy ai vibecoded test to see what the fucking hype is all about
+# Sleep Tracker
+
+A small command-line sleep tracker written in Nushell. It records sleep sessions as JSON on your machine, with no external dependencies.
+
+## Requirements
+
+- [Nushell](https://www.nushell.sh/) 0.100 or later
+
+## Quick start
+
+```sh
+nu sleep.nu help
+nu sleep.nu log "2026-11-29T22:30:00" "2026-11-30T06:45:00"
+nu sleep.nu list
+```
+
+`log` expects bedtime and wake time as ISO 8601 date-times. Include a UTC offset when you need an unambiguous time across time zones, for example `2026-11-29T22:30:00-05:00`.
+
+## Commands
+
+- `nu sleep.nu log <bedtime> <wake-time>` — record a sleep session. Wake time must be after bedtime.
+- `nu sleep.nu list` — show recorded sessions and their durations.
+- `nu sleep.nu help` — show command usage.
+
+Data is stored at `~/.sleep-tracker/entries.json` by default. Set `SLEEP_TRACKER_FILE` to choose another file, for example:
+
+```sh
+$env.SLEEP_TRACKER_FILE = ".local/sleep.json"
+nu sleep.nu list
+```
+
+The data file is local and plain JSON. Back it up if you want to keep your history.
