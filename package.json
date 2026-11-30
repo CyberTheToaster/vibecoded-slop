@@ -1,0 +1,12 @@
+{
+  "name": "sleep-tracker-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs && tailwindcss -i site/styles.css -o dist/assets/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

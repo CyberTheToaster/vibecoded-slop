@@ -1,2 +1,4 @@
 # Nushell local data
 .sleep-tracker/
+node_modules/
+dist/

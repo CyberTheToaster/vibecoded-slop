@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080912">
+    <meta name="description" content="A tiny, private sleep tracker for your terminal. Log nights locally and see your sleep trends with Nushell.">
+    <title>Sleep Tracker — a little more rest, one line at a time</title>
+    <link rel="stylesheet" href="./assets/styles.css">
+  </head>
+  <body class="overflow-x-hidden font-sans text-slate-100 antialiased">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-slate-950" href="#main">Skip to content</a>
+
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-48 -top-56 h-[38rem] w-[38rem] rounded-full bg-violet-600/20 blur-[140px]"></div>
+      <div class="absolute -right-52 top-24 h-[36rem] w-[36rem] rounded-full bg-cyan-500/15 blur-[150px]"></div>
+      <div class="absolute bottom-[-18rem] left-1/3 h-[36rem] w-[36rem] rounded-full bg-fuchsia-600/15 blur-[150px]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_20%,#080912_78%)]"></div>
+    </div>
+
+    <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
+      <a aria-label="Sleep Tracker home" class="group flex items-center gap-3" href="#">
+        <span class="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 via-violet-400 to-fuchsia-400 text-slate-950 shadow-lg shadow-violet-500/20 transition-transform group-hover:rotate-6">
+          <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24">
+            <path d="M19.2 15.6A8.3 8.3 0 0 1 8.4 4.8 8.4 8.4 0 1 0 19.2 15.6Z" fill="currentColor"/>
+            <path d="m17.5 3 .6 1.8 1.9.6-1.9.6-.6 1.9-.6-1.9-1.8-.6 1.8-.6.6-1.8Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="text-sm font-semibold tracking-wide text-white">sleep<span class="text-violet-300">.tracker</span></span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden items-center gap-8 text-sm text-slate-400 sm:flex">
+        <a class="transition hover:text-white" href="#features">Why it’s simple</a>
+        <a class="transition hover:text-white" href="#quick-start">Quick start</a>
+        <a class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-slate-200 transition hover:border-violet-300/40 hover:bg-white/[0.08]" href="https://github.com/CyberTheToaster/vibecoded-slop">
+          <svg aria-hidden="true" class="size-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.5 2.4 3.9 1.8.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/>
+          </svg>
+          Source
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="relative mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-12 sm:px-8 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pb-36 lg:pt-24">
+        <div class="relative z-10">
+          <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3.5 py-1.5 text-xs font-medium tracking-wide text-emerald-200">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300 opacity-50"></span>
+              <span class="relative inline-flex size-2 rounded-full bg-emerald-300"></span>
+            </span>
+            LOCAL-FIRST · NUSHELL POWERED
+          </div>
+          <h1 class="max-w-3xl text-5xl font-semibold leading-[1.06] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
+            A softer way to
+            <span class="block bg-gradient-to-r from-cyan-200 via-violet-300 to-fuchsia-300 bg-clip-text pb-2 text-transparent">track your sleep.</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-lg leading-8 text-slate-400">
+            No streaks. No subscriptions. Just a tiny command-line tracker that keeps your sleep notes on your machine and makes the patterns easy to see.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a class="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-rose-400 px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-fuchsia-950/40 transition hover:-translate-y-0.5 hover:shadow-fuchsia-500/20" href="#quick-start">
+              Get started
+              <svg aria-hidden="true" class="size-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 20 20">
+                <path d="M4.2 10h11.6m-4.8-4.8 4.8 4.8-4.8 4.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+              </svg>
+            </a>
+            <a class="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/[0.08]" href="https://github.com/CyberTheToaster/vibecoded-slop">
+              Explore the source
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-2"><span class="text-emerald-300">✓</span> Data stays local</span>
+            <span class="inline-flex items-center gap-2"><span class="text-emerald-300">✓</span> No external dependencies</span>
+            <span class="inline-flex items-center gap-2"><span class="text-emerald-300">✓</span> Open source</span>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-xl overflow-x-clip lg:ml-auto">
+          <div aria-hidden="true" class="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-cyan-500/20 via-violet-500/20 to-fuchsia-500/20 blur-3xl"></div>
+          <div class="relative rounded-[2rem] bg-gradient-to-br from-white/25 via-violet-300/10 to-cyan-200/20 p-px shadow-2xl shadow-violet-950/50">
+            <div class="overflow-hidden rounded-[calc(2rem-1px)] bg-[#0e101c]/95 backdrop-blur-2xl">
+              <div class="flex items-center justify-between border-b border-white/[0.07] px-6 py-5">
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-500">Your local dashboard</p>
+                  <p class="mt-1 text-sm font-medium text-slate-200">Sleep overview</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <span class="size-2 rounded-full bg-rose-400/80"></span>
+                  <span class="size-2 rounded-full bg-amber-300/80"></span>
+                  <span class="size-2 rounded-full bg-emerald-300/80"></span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <div class="flex items-end justify-between gap-4">
+                  <div>
+                    <p class="text-xs text-slate-500">LAST NIGHT</p>
+                    <p class="mt-2 text-4xl font-semibold tracking-tight text-white">7<span class="text-2xl text-slate-400">h</span> 42<span class="text-2xl text-slate-400">m</span></p>
+                  </div>
+                  <span class="rounded-xl border border-cyan-300/15 bg-cyan-300/[0.07] px-3 py-2 text-xs font-medium text-cyan-200">+ 24 min</span>
+                </div>
+
+                <div class="mt-8 rounded-2xl border border-white/[0.06] bg-white/[0.025] p-4 sm:p-5">
+                  <div class="mb-5 flex items-center justify-between">
+                    <p class="text-xs font-medium text-slate-400">Hours slept</p>
+                    <p class="text-[10px] text-slate-600">8h goal</p>
+                  </div>
+                  <div class="relative flex h-36 items-end justify-between gap-2 sm:gap-3">
+                    <div aria-hidden="true" class="absolute inset-x-0 top-[22%] border-t border-dashed border-violet-300/25"></div>
+                    <div class="z-10 flex h-[53%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-indigo-600/50 to-cyan-300/80"></span></div>
+                    <div class="z-10 flex h-[70%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-indigo-600/50 to-cyan-300/80"></span></div>
+                    <div class="z-10 flex h-[62%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-indigo-600/50 to-cyan-300/80"></span></div>
+                    <div class="z-10 flex h-[84%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-violet-600/60 to-fuchsia-300"></span></div>
+                    <div class="z-10 flex h-[74%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-indigo-600/50 to-cyan-300/80"></span></div>
+                    <div class="z-10 flex h-[91%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-violet-600/60 to-fuchsia-300"></span></div>
+                    <div class="z-10 flex h-[78%] flex-1 items-end"><span class="h-full w-full rounded-t-lg bg-gradient-to-t from-indigo-600/50 to-cyan-300/80"></span></div>
+                  </div>
+                  <div class="mt-3 flex justify-between text-[10px] font-medium text-slate-600">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl border border-white/[0.06] bg-white/[0.025] p-4">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-600">7-night average</p>
+                    <p class="mt-2 text-lg font-semibold text-slate-100">7h 18m</p>
+                  </div>
+                  <div class="rounded-2xl border border-white/[0.06] bg-white/[0.025] p-4">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-600">Goal nights</p>
+                    <p class="mt-2 text-lg font-semibold text-slate-100">4 <span class="text-xs font-normal text-slate-500">of 7</span></p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 border-t border-white/[0.07] px-6 py-4 text-[11px] text-slate-500">
+                <span class="size-1.5 rounded-full bg-emerald-300"></span>
+                Preview only · your real data lives in a local JSON file
+              </div>
+            </div>
+          </div>
+          <div aria-hidden="true" class="absolute -right-5 -top-5 hidden rounded-2xl border border-white/10 bg-[#151525]/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:block">
+            <p class="text-[10px] uppercase tracking-widest text-slate-500">Simple by design</p>
+            <p class="mt-1 text-sm font-medium text-violet-200">One line per night ✦</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="mx-auto max-w-7xl scroll-mt-12 px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32">
+        <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-violet-300">Less app. More rest.</p>
+            <h2 class="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">A sleep tracker that stays out of your way.</h2>
+          </div>
+          <p class="max-w-md text-sm leading-6 text-slate-500">A calm little utility for keeping a record, spotting patterns, and getting on with your day.</p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="group rounded-3xl border border-white/[0.08] bg-gradient-to-br from-violet-400/[0.09] to-transparent p-6 transition hover:border-violet-300/20 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-2xl bg-violet-300/10 text-violet-200 ring-1 ring-violet-200/15">
+              <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24">
+                <path d="M12 3.5 5.5 6v5.1c0 4.5 2.8 7.6 6.5 9.4 3.7-1.8 6.5-4.9 6.5-9.4V6L12 3.5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>
+                <path d="m9.3 12.2 1.8 1.8 3.8-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <h3 class="mt-6 text-lg font-semibold text-white">Private by default</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Your entries stay in a plain JSON file on your machine. No account, sync service, or analytics.</p>
+            <p class="mt-5 text-xs font-medium text-violet-200/80">YOUR DATA · YOUR DEVICE</p>
+          </article>
+
+          <article class="group rounded-3xl border border-white/[0.08] bg-gradient-to-br from-cyan-300/[0.08] to-transparent p-6 transition hover:border-cyan-200/20 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-2xl bg-cyan-300/10 text-cyan-100 ring-1 ring-cyan-100/15">
+              <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24">
+                <path d="M4 19.5h16M6.5 16v-4m5 4V6m5 10v-7" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <h3 class="mt-6 text-lg font-semibold text-white">Patterns, not pressure</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Review session history and compare nightly durations against a simple eight-hour reference.</p>
+            <p class="mt-5 text-xs font-medium text-cyan-100/80">A LITTLE CONTEXT · NO STREAKS</p>
+          </article>
+
+          <article class="group rounded-3xl border border-white/[0.08] bg-gradient-to-br from-fuchsia-300/[0.08] to-transparent p-6 transition hover:border-fuchsia-200/20 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-2xl bg-fuchsia-300/10 text-fuchsia-100 ring-1 ring-fuchsia-100/15">
+              <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24">
+                <path d="M8 5.5h8M8 9.5h8M8 13.5h5m-8 6h14a2 2 0 0 0 2-2v-11a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <h3 class="mt-6 text-lg font-semibold text-white">Tiny and transparent</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">A single Nushell script, readable local data, and no big app setup to get in the way.</p>
+            <p class="mt-5 text-xs font-medium text-fuchsia-100/80">OPEN SOURCE · NO DEPENDENCIES</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="quick-start" class="relative mx-auto max-w-7xl scroll-mt-12 px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32">
+        <div aria-hidden="true" class="absolute inset-x-12 top-1/3 -z-10 h-48 rounded-full bg-gradient-to-r from-violet-600/15 via-fuchsia-500/10 to-cyan-500/15 blur-3xl"></div>
+        <div class="overflow-hidden rounded-[2rem] border border-white/10 bg-[#10111c]/80 shadow-2xl shadow-black/30 backdrop-blur-xl">
+          <div class="grid lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="p-7 sm:p-10 lg:p-12">
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">Up and running in a minute</p>
+              <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white">Your terminal.<br><span class="bg-gradient-to-r from-cyan-200 to-violet-300 bg-clip-text text-transparent">A better bedtime log.</span></h2>
+              <p class="mt-5 max-w-md text-sm leading-6 text-slate-400">Install Nushell, grab the script, and record a night whenever you wake up. Use ISO 8601 date-times for clear, reliable entries.</p>
+              <a class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-white" href="https://github.com/CyberTheToaster/vibecoded-slop#quick-start">
+                Read the full guide
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="border-t border-white/[0.08] bg-black/20 p-5 sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
+              <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#080910] shadow-inner shadow-black/40">
+                <div class="flex items-center gap-2 border-b border-white/[0.07] px-4 py-3">
+                  <span class="size-2 rounded-full bg-rose-400/70"></span>
+                  <span class="size-2 rounded-full bg-amber-300/70"></span>
+                  <span class="size-2 rounded-full bg-emerald-300/70"></span>
+                  <span class="ml-2 font-mono text-[11px] text-slate-600">nushell</span>
+                </div>
+                <div class="space-y-4 overflow-x-auto p-5 font-mono text-xs leading-6 sm:p-6 sm:text-sm">
+                  <p><span class="text-violet-300">❯</span> <span class="text-slate-200">nu sleep.nu tui</span></p>
+                  <p><span class="text-violet-300">❯</span> <span class="text-slate-200">nu sleep.nu log</span> <span class="text-emerald-200">"2026-11-29T22:30:00"</span> <span class="text-emerald-200">"2026-11-30T06:45:00"</span></p>
+                  <p class="text-slate-500">Recorded sleep session: 8hr 15min</p>
+                  <p><span class="text-violet-300">❯</span> <span class="text-slate-200">nu sleep.nu graph</span></p>
+                  <p class="text-cyan-100">2026-11-29  ████████████████│·······  8.3h</p>
+                  <p class="pt-1 text-[11px] text-slate-600">Each block = 30 min · │ marks the 8h goal</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
+        <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-r from-violet-500/15 via-fuchsia-500/10 to-cyan-400/10 px-7 py-10 text-center sm:px-12 sm:py-14">
+          <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.12),transparent_65%)]"></div>
+          <div class="relative">
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-violet-200">Small habit, softer mornings</p>
+            <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">No dashboard to maintain.<br class="hidden sm:block"> Just your nights, made visible.</h2>
+            <a class="mt-7 inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-100" href="#quick-start">Try Sleep Tracker</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto flex max-w-7xl flex-col gap-4 border-t border-white/[0.07] px-5 py-7 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <p>Made for quieter nights. Sleep Tracker is a personal logging tool, not medical advice.</p>
+      <a class="text-slate-400 transition hover:text-white" href="https://github.com/CyberTheToaster/vibecoded-slop">View source on GitHub ↗</a>
+    </footer>
+  </body>
+</html>

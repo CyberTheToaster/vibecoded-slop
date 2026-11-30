@@ -40,6 +40,13 @@ nu sleep.nu list
 
 The data file is local and plain JSON. Back it up if you want to keep your history.
 
+## Website
+
+The Tailwind landing page is in `site/`. Build it locally with `npm ci` followed
+by `npm run build`; the static site is written to `dist/`. The Pages workflow
+deploys it on pushes to `main` and can also be started manually. In the GitHub
+repository settings, configure Pages to use **GitHub Actions** as the source.
+
 ## Testing
 
 Run `nu test.nu` to smoke-test the CLI, logging, validation, history formatting,
