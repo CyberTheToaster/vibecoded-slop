@@ -10,9 +10,13 @@ A small command-line sleep tracker written in Nushell. It records sleep sessions
 
 ```sh
 nu sleep.nu help
+nu sleep.nu tui
 nu sleep.nu log "2026-11-29T22:30:00" "2026-11-30T06:45:00"
 nu sleep.nu list
 ```
+
+The interactive TUI lets you log sessions and review your history from a menu.
+Use `3` to exit.
 
 `log` expects bedtime and wake time as ISO 8601 date-times. Include a UTC offset when you need an unambiguous time across time zones, for example `2026-11-29T22:30:00-05:00`.
 
@@ -20,6 +24,7 @@ nu sleep.nu list
 
 - `nu sleep.nu log <bedtime> <wake-time>` — record a sleep session. Wake time must be after bedtime.
 - `nu sleep.nu list` — show recorded sessions and their durations.
+- `nu sleep.nu tui` — open the interactive menu.
 - `nu sleep.nu help` — show command usage.
 
 Data is stored at `~/.sleep-tracker/entries.json` by default. Set `SLEEP_TRACKER_FILE` to choose another file, for example:
@@ -30,3 +35,10 @@ nu sleep.nu list
 ```
 
 The data file is local and plain JSON. Back it up if you want to keep your history.
+
+## Packaging
+
+Push a version tag such as `v1.0.0` to create a GitHub release containing `.tar.gz`
+and `.zip` source packages. You can also run the **Package** workflow manually to
+download the same archives as a workflow artifact. Nushell must be installed to
+run the packaged script.

@@ -12,7 +12,7 @@
 def read-entries [] {
     let path = (data-path)
     if ($path | path exists) {
-        open $path | from json
+        open --raw $path | from json
     } else {
         []
     }
@@ -54,6 +54,38 @@ def list-sessions [] {
             }
         }
         | table
+        | print
+    }
+}
+
+def run-tui [] {
+    loop {
+        print ""
+        print "Sleep Tracker"
+        print "1. Log a sleep session"
+        print "2. View sleep sessions"
+        print "3. Quit"
+
+        let choice = (input "Choose an option [1-3]: ")
+        match $choice {
+            "1" => {
+                let bedtime = (input "Bedtime (ISO 8601): ")
+                let wake_time = (input "Wake time (ISO 8601): ")
+                try {
+                    log-session $bedtime $wake_time
+                } catch {|err|
+                    print $err.msg
+                }
+            }
+            "2" => list-sessions
+            "3" => {
+                print "Goodbye."
+                break
+            }
+            _ => {
+                print "Choose 1, 2, or 3."
+            }
+        }
     }
 }
 
@@ -61,6 +93,7 @@ def show-help [] {
     print "Sleep Tracker — record and review your sleep schedule"
     print ""
     print "Usage:"
+    print '  nu sleep.nu tui'
     print '  nu sleep.nu log <bedtime> <wake-time>'
     print '  nu sleep.nu list'
     print '  nu sleep.nu help'
@@ -70,6 +103,12 @@ def show-help [] {
 
 def main [command?: string, ...args: string] {
     match ($command | default "help") {
+        "tui" => {
+            if ($args | length) != 0 {
+                error make {msg: "Usage: nu sleep.nu tui"}
+            }
+            run-tui
+        }
         "log" => {
             if ($args | length) != 2 {
                 error make {msg: "Usage: nu sleep.nu log <bedtime> <wake-time>"}
