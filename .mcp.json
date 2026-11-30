@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"Nushell MCP server": {
+			"type": "stdio",
+			"command": "nu",
+			"args": [
+				"--mcp"
+			]
+		}
+	}
+}

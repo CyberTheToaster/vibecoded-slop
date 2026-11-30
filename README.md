@@ -16,7 +16,9 @@ nu sleep.nu list
 ```
 
 The interactive TUI lets you log sessions and review your history from a menu.
-Use `3` to exit.
+Choose `Sleep duration graph` to see your sleep lengths against an 8-hour goal.
+Press a menu number to select it immediately; Enter is not needed. Choose `Help`
+to see Nushell's generated command documentation. Use `5` to exit.
 
 `log` expects bedtime and wake time as ISO 8601 date-times. Include a UTC offset when you need an unambiguous time across time zones, for example `2026-11-29T22:30:00-05:00`.
 
@@ -24,8 +26,10 @@ Use `3` to exit.
 
 - `nu sleep.nu log <bedtime> <wake-time>` — record a sleep session. Wake time must be after bedtime.
 - `nu sleep.nu list` — show recorded sessions and their durations.
+- `nu sleep.nu graph` — show a bar graph of sleep durations against an 8-hour goal.
 - `nu sleep.nu tui` — open the interactive menu.
-- `nu sleep.nu help` — show command usage.
+- `nu sleep.nu help` or `nu sleep.nu --help` — show Nushell-generated command help.
+- `nu sleep.nu log --help` — show help for a specific subcommand.
 
 Data is stored at `~/.sleep-tracker/entries.json` by default. Set `SLEEP_TRACKER_FILE` to choose another file, for example:
 
@@ -35,6 +39,12 @@ nu sleep.nu list
 ```
 
 The data file is local and plain JSON. Back it up if you want to keep your history.
+
+## Testing
+
+Run `nu test.nu` to smoke-test the CLI, logging, validation, history formatting,
+and graph output. The tests use a unique temporary data file and do not touch
+your sleep history. The interactive TUI is not automated by this script.
 
 ## Packaging
 
